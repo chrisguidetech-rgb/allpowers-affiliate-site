@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { name, image, description, capacity, watts, weight, price, affiliateUrl, couponCode } = product.data;
+---
+
+<div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:border-orange-200 transition-all duration-500 group flex flex-col h-full relative">
+  <!-- Discount Badge -->
+  <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10">
+    -16% OFF
+  </div>
+
+  <div class="relative h-64 overflow-hidden bg-slate-50 p-6 flex items-center justify-center">
+    <img 
+      src={image !== '/images/r600.jpg' && image !== '/images/s2000pro.jpg' ? image : `https://placehold.co/600x400/eeeeee/999999?text=${encodeURIComponent(name)}`} 
+      alt={name} 
+      class="object-contain max-h-full max-w-full transition-transform duration-700 group-hover:scale-105 filter drop-shadow-md"
+      loading="lazy"
+    />
+  </div>
+  
+  <div class="p-6 flex-1 flex flex-col">
+    <h3 class="text-2xl font-bold tracking-tight text-slate-800 mb-2">{name}</h3>
+    <p class="text-slate-600 text-sm mb-6 flex-1">{description}</p>
+    
+    <div class="grid grid-cols-2 gap-3 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+      <div class="flex flex-col">
+        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">Χωρητικότητα</span>
+        <span class="font-bold text-slate-800">{capacity}</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">Έξοδος (Watts)</span>
+        <span class="font-bold text-slate-800">{watts}</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">Βάρος</span>
+        <span class="font-bold text-slate-800">{weight}</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">Τιμή</span>
+        <span class="font-bold text-slate-800">{price} <span class="text-xs text-slate-400 font-normal line-through ml-1">{(parseFloat(price.replace('€', '')) * 1.16).toFixed(0)}€</span></span>
+      </div>
+    </div>
+    
+    <div class="mt-auto space-y-3">
+      <Button href={affiliateUrl} text="Αγορά με -16%" fullWidth variant="primary" className="group" />
+      <p class="text-xs text-center text-slate-500 flex items-center justify-center gap-1">
+        Χρησιμοποιήστε κωδικό: <span class="font-mono font-bold text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded">{couponCode}</span>
+      </p>
+    </div>
+  </div>
+</div>
